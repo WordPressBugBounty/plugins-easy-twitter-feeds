@@ -3,7 +3,7 @@
  * Plugin Name: Easy Twitter Feeds – Embed Social Media Posts with Live Updates
  * Plugin URI:  https://twitter-feed.bplugins.com/
  * Description: You can Embed your Twitter timeline feed, Follow widget anywhere in WordPress using Shortcode.  
- * Version: 1.2.15
+ * Version: 1.2.16
  * Author: bPlugins LLC
  * Author URI: https://bplugins.com/
  * Text Domain: easy-twitter-feeds
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
     if (defined('WP_DEBUG') && WP_DEBUG === true) {
         define('EASY_TF_VERSION', time());
     } else {
-        define('EASY_TF_VERSION', '1.2.15');
+        define('EASY_TF_VERSION', '1.2.16');
     }
     define( 'EASY_TF_DIR_URL', plugin_dir_url( __FILE__ ) );
     define( 'EASY_TF_DIR_PATH', plugin_dir_path( __FILE__ ) );
@@ -74,14 +74,16 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
         }
 
         public function plugin_action_links( $links ) {
-            // Black Friday action link (active until December 5, 2026)
-            if ( time() <= 1796515199 && ( ! function_exists( 'easy_tf_fs' ) || ! easy_tf_fs()->can_use_premium_code() ) ) {
-                $bfcmUrl = 'https://bplugins.com/products/easy-twitter-feeds/pricing/?utm_source=plugins_page&utm_medium=bfcm_action_link&utm_campaign=bfcm2026';
-                $links['bfcm'] = sprintf(
-                    '<a href="%s" style="%s" target="_blank" rel="noopener noreferrer">%s</a>',
-                    esc_url( $bfcmUrl ),
-                    'color:#d63638;font-weight:bold;',
-                    __( 'Black Friday: Save 45%!', 'easy-twitter-feeds' )
+            if ( EASY_TF_Deal::isActive() ) {
+                $links['bfcm-deal'] = sprintf(
+                    '<a href="%s" style="%s">%s</a>',
+                    esc_url( EASY_TF_Deal::url() ),
+                    esc_attr( 'color: #dc2626; font-weight: 700;' ),
+                    esc_html( sprintf(
+                        /* translators: %s: The discount, e.g. "45%" or "up to 60%". */
+                        __( 'Get Pro Now and Save %s in this BFCM!', 'easy-twitter-feeds' ),
+                        EASY_TF_Deal::offText()
+                    ) )
                 );
             }
             return $links;
@@ -89,6 +91,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
         public function load_classes(){
             require_once plugin_dir_path(__FILE__) . '/inc/admin-menu.php';
+            require_once plugin_dir_path(__FILE__) . '/inc/Deal.php';
             require_once plugin_dir_path(__FILE__) . '/inc/BFCMNotice.php';
         }
  

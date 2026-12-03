@@ -1,9 +1,9 @@
 === Easy Twitter Feeds – Embed Social Media Posts with Live Updates ===
-Contributors: bplugins, abuhayat, charlescormier, shehabulislam, btechnologies, freemius
+Contributors: bplugins, abuhayat, btechnologies, freemius
 Tags: Twitter Feed, Embed Twitter , X Post, follow button, X
 Requires at least: 6.5
 Tested up to: 7.0
-Stable tag: 1.2.15
+Stable tag: 1.2.16
 Requires PHP: 7.4
 Donate link: https://www.buymeacoffee.com/abuhayat
 License: GPLv2 or later
@@ -221,6 +221,10 @@ Upgrade to 1.2.15 for Black Friday promotions and latest UI improvements.
 * Initial Release
 
 == Changelog ==
+
+= 1.2.16 - 2 December, 2026 =
+* New: Black Friday deal page under the Easy Twitter menu, with live sale prices and a countdown. It shows only until the sale ends, and only on sites without Pro.
+* Update: The Black Friday banners and the link on the Plugins page now open the deal page.
 
 = 1.2.15 - 17 November, 2026 =
 * New: Added Black Friday / Cyber Monday promotional banner and dashboard notifications.

@@ -3,7 +3,6 @@
  * BFCM 2026 Banner & Admin Notice for Easy Twitter Feeds
  *
  * Handles the Black Friday / Cyber Monday 2026 promotion banner and notice.
- * Expiry: December 5, 2026.
  *
  * @package EasyTwitterFeeds
  */
@@ -16,11 +15,6 @@ if ( ! class_exists( 'ETF_BFCM_Notice' ) ) {
     class ETF_BFCM_Notice {
 
         private static $instance = null;
-
-        /**
-         * End date for BFCM 2026 promotion (December 5, 2026 23:59:59 UTC).
-         */
-        const EXPIRY_TIMESTAMP = 1796515199;
 
         public static function get_instance() {
             if ( null === self::$instance ) {
@@ -38,15 +32,11 @@ if ( ! class_exists( 'ETF_BFCM_Notice' ) ) {
          * Check if promotion is currently active and not dismissed.
          */
         public function is_active() {
-            if ( time() > self::EXPIRY_TIMESTAMP ) {
+            if ( ! EASY_TF_Deal::isActive() ) {
                 return false;
             }
 
             if ( get_user_meta( get_current_user_id(), 'etf_bfcm_2026_dismissed', true ) ) {
-                return false;
-            }
-
-            if ( function_exists( 'easy_tf_fs' ) && easy_tf_fs()->can_use_premium_code() ) {
                 return false;
             }
 
@@ -87,7 +77,6 @@ if ( ! class_exists( 'ETF_BFCM_Notice' ) ) {
             }
 
             $nonce       = wp_create_nonce( 'etf_bfcm_dismiss_nonce' );
-            $pricing_url = 'https://bplugins.com/products/easy-twitter-feeds/pricing/?utm_source=all_twitter_feeds&utm_medium=bfcm_banner&utm_campaign=bfcm2026';
             ?>
             <div id="etfBfcmBannerWrap" style="display:none;">
                 <style>
@@ -268,7 +257,11 @@ if ( ! class_exists( 'ETF_BFCM_Notice' ) ) {
 
                     <div class="etfBfcmContent">
                         <div class="etfBfcmHeaderRow">
-                            <h3 class="etfBfcmTitle"><?php esc_html_e( "Easy Twitter Feeds's Biggest Black Friday Sale is Live – Up to 45% OFF!", 'easy-twitter-feeds' ); ?></h3>
+                            <h3 class="etfBfcmTitle"><?php echo esc_html( sprintf(
+                                /* translators: %s: The discount, e.g. "45%" or "up to 60%". */
+                                __( "Easy Twitter Feeds's Biggest Black Friday Sale is Live – Save %s!", 'easy-twitter-feeds' ),
+                                EASY_TF_Deal::offText()
+                            ) ); ?></h3>
                         </div>
 
                         <p class="etfBfcmDesc"><?php esc_html_e( 'The biggest deal of the year just arrived early! This is your once-a-year opportunity to upgrade to Easy Twitter Feeds Pro at an exclusive price. Unlock live auto-refresh, media gallery layouts, custom hashtag streams, and everything you need to showcase dynamic X feeds!', 'easy-twitter-feeds' ); ?></p>
@@ -283,7 +276,7 @@ if ( ! class_exists( 'ETF_BFCM_Notice' ) ) {
 
                     <div class="etfBfcmAction">
                         <button type="button" class="etfBfcmCloseBtn" id="etfBfcmCloseBtn" aria-label="Dismiss banner" title="Dismiss">&times;</button>
-                        <a href="<?php echo esc_url( $pricing_url ); ?>" target="_blank" rel="noopener noreferrer" class="etfBfcmCtaBtn">
+                        <a href="<?php echo esc_url( EASY_TF_Deal::url() ); ?>" class="etfBfcmCtaBtn">
                             <?php esc_html_e( 'Unlock PRO Features →', 'easy-twitter-feeds' ); ?>
                         </a>
                     </div>
