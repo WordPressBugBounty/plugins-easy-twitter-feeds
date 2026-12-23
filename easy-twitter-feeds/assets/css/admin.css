@@ -15,7 +15,7 @@
 	border-radius: 3px;
 }
 
-.etfAdminShortcode .tooltip {
+.etfAdminShortcode .easyTfTooltip {
 	visibility: hidden;
 	width: 140px;
 	background-color: #555;
@@ -32,7 +32,7 @@
 	transition: opacity 0.3s;
 }
 
-.etfAdminShortcode .tooltip::after {
+.etfAdminShortcode .easyTfTooltip::after {
 	content: "";
 	position: absolute;
 	top: 100%;
@@ -43,7 +43,7 @@
 	border-color: #555 transparent transparent transparent;
 }
 
-.etfAdminShortcode:hover .tooltip {
+.etfAdminShortcode:hover .easyTfTooltip {
 	visibility: visible;
 	opacity: 1;
 }

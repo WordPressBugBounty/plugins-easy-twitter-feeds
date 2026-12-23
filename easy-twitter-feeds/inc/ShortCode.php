@@ -3,6 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 class EASY_TF_ShortCode{
 	public function __construct(){
 		add_action( 'wp_enqueue_scripts', [$this, 'registerScripts'] );
+		// Shortcode names are kept as released, so pages that already use them keep working
 		add_shortcode( 'timeline', [$this, 'timelineShortCode'] );
 		add_shortcode( 'follow_button', [$this, 'followButtonShortCode'] );
 	}
@@ -22,7 +23,7 @@ class EASY_TF_ShortCode{
             'lang' => null,		
             'chrome' => null,
         ), $atts );
-        $username = $a['username'];
+        $username = ltrim( trim( (string) $a['username'] ), '@' );
         $width = $a['width'];
         $height = $a['height'];
         $theme = $a['theme'];
@@ -30,17 +31,17 @@ class EASY_TF_ShortCode{
         $lang = $a['lang'];
         $chrome = $a['chrome'];
         
-        ob_start();
-        if (!empty($username)){  ?>
+        ob_start(); ?>
         <div>
+        <?php if (!empty($username)){  ?>
             <a class="twitter-timeline" data-width="<?php echo esc_attr($width); ?>" data-lang="<?php echo esc_attr($lang);  ?>"
                 data-chrome="<?php echo esc_attr($chrome);  ?>" data-height="<?php echo esc_attr($height); ?>"
-                data-theme="<?php echo esc_attr($theme); ?>" href="https://twitter.com/<?php echo esc_attr($username); ?>"
-                rel=”nofollow”>
+                data-theme="<?php echo esc_attr($theme); ?>" href="<?php echo esc_url( 'https://twitter.com/' . rawurlencode( $username ) ); ?>"
+                rel="nofollow">
                 <?php echo esc_html($title); ?> <?php echo esc_html($username); ?>
             </a>
 
-            <?php }else{ echo '<h2>You must enter your Twitter handle in the username attribute of the shortcode.  </h2>';}
+            <?php }else{ echo '<h2>' . esc_html__( 'You must enter your Twitter handle in the username attribute of the shortcode.', 'easy-twitter-feeds' ) . '</h2>';}
         ?></div> 
         <?php return ob_get_clean();
     }
@@ -52,18 +53,18 @@ class EASY_TF_ShortCode{
             'size' => null,
             'count' => null,
         ), $atts );
-        $username = $a['username'];
+        $username = ltrim( trim( (string) $a['username'] ), '@' );
         $size = $a['size'];
         $count = $a['count'];
     
-        ob_start();
-        if (!empty($username)){ ?>
+        ob_start(); ?>
         <div>
-            <a href="https://twitter.com/<?php echo esc_attr($username); ?>" class="twitter-follow-button"
+        <?php if (!empty($username)){ ?>
+            <a href="<?php echo esc_url( 'https://twitter.com/' . rawurlencode( $username ) ); ?>" class="twitter-follow-button"
                 data-size="<?php echo esc_attr($size); ?>" data-show-count="<?php echo esc_attr($count); ?>">
                 Follow @<?php echo esc_html($username); ?>
             </a>
-            <?php }else{ echo '<h2>You must enter your Twitter handle in the username attribute of the shortcode.  </h2>';}
+            <?php }else{ echo '<h2>' . esc_html__( 'You must enter your Twitter handle in the username attribute of the shortcode.', 'easy-twitter-feeds' ) . '</h2>';}
         ?>
         </div>
         <?php return ob_get_clean();
